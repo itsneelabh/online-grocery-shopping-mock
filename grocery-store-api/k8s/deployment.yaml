@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grocery-store-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grocery-store-api
+  template:
+    metadata:
+      labels:
+        app: grocery-store-api
+    spec:
+      containers:
+      - name: grocery-store-api
+        image: grocery-store-api:local
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8081
